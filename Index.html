@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mainpuri Education Group - Demo Website</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f8f9fa; scroll-behavior: smooth; }
+    header { background: #0c4c8a; color: white; padding: 15px; text-align: center; }
+    header h1 { margin: 5px; font-size: 28px; }
+    header p { margin: 0; font-size: 14px; }
+
+    nav { background: #1d6dc1; display: flex; justify-content: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 1000; }
+    nav a { color: white; padding: 12px 20px; display: block; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    nav a:hover { background: #0c4c8a; border-radius: 5px; }
+
+    section { padding: 40px 20px; min-height: 60vh; }
+    h2 { color: #0c4c8a; margin-top: 0; }
+
+    /* Notice Board */
+    .notice-board { background: #111; padding: 10px; overflow: hidden; white-space: nowrap; }
+    .notice-text { 
+      display: inline-block; 
+      animation: scroll-left 15s linear infinite; 
+      font-weight: bold; 
+      font-size: 16px; 
+      background: linear-gradient(90deg, #ff5722, #ffeb3b, #4caf50, #2196f3, #e91e63);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @keyframes scroll-left { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+
+    /* Slider */
+    .slider { max-width: 100%; height: 250px; overflow: hidden; position: relative; border-radius: 8px; }
+    .slides { display: flex; width: 600%; animation: slide 18s infinite; }
+    .slides img { width: 100%; height: 250px; object-fit: cover; }
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-100%); }
+      40% { transform: translateX(-200%); }
+      60% { transform: translateX(-300%); }
+      80% { transform: translateX(-400%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Courses */
+    .course-box { background: #fff; padding: 15px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0px 2px 6px rgba(0,0,0,0.1); }
+
+    /* Gallery */
+    #gallery img { width: 100%; max-width: 250px; margin: 10px; border-radius: 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+
+    /* Contact Form */
+    form { max-width: 400px; margin: auto; }
+    input, textarea, button {
+      width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;
+    }
+    button { background: #0c4c8a; color: white; border: none; cursor: pointer; transition: 0.3s; }
+    button:hover { background: #1d6dc1; }
+
+    /* Footer */
+    footer { background: #0c4c8a; color: white; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; text-align: center; }
+    .footer-col { flex: 1; padding: 10px; min-width: 200px; }
+    .footer-col h3 { border-bottom: 1px solid white; padding-bottom: 5px; margin-bottom: 10px; }
+    .footer-col a { display: block; color: white; text-decoration: none; margin: 5px 0; }
+    .footer-col a:hover { text-decoration: underline; }
+    .copyright { text-align: center; width: 100%; margin-top: 10px; font-size: 14px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav a { padding: 10px; font-size: 14px; }
+      header h1 { font-size: 22px; }
+      .slides img { height: 200px; }
+    }
+    @media (max-width: 480px) {
+      header h1 { font-size: 20px; }
+      .slides img { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Mainpuri Education Group</h1>
+  <p>An ISO 9001:2000 Certified Institute | Ranked No.1 in Mainpuri</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About Us</a>
+  <a href="#courses">Courses</a>
+  <a href="#franchise">Franchise</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="notice-board">
+  <div class="notice-text">📢 Admission Open for 2025 Session | 📢 New CCC Exam Schedule Released | 📢 Online Exam Portal Active Now | 📢 Franchise Enquiry Open</div>
+</div>
+
+<!-- HOME -->
+<section id="home">
+  <div class="slider">
+    <div class="slides">
+      <img src="courses-1.jpg" alt="Slide 1">
+      <img src="courses-2.jpg" alt="Slide 2">
+      <img src="courses-3.jpg" alt="Slide 3">
+      <img src="courses-4.jpg" alt="Slide 4">
+      <img src="courses-5.jpg" alt="Slide 5">
+      <img src="courses-6.jpg" alt="Slide 6">
+    </div>
+  </div>
+  <h2>Latest News & Updates</h2>
+  <ul>
+    <li>📢 Admission Open for 2025 Session</li>
+    <li>📢 New CCC Exam Schedule Released</li>
+    <li>📢 Online Exam Portal Active Now</li>
+  </ul>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Institute</h2>
+  <p>
+    Mainpuri Education Group is a premier institute providing education in Computer, Management,
+    and IT fields since 1998. Recognized for its quality education and excellent student results,
+    our mission is to empower students with knowledge, confidence, and skills to succeed in the modern digital world.
+  </p>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <h2>Our Courses</h2>
+  <div class="course-box">
+    <h3>CCC (Course on Computer Concepts)</h3>
+    <p>Basic computer course covering MS Office, Internet, Email, and digital concepts.</p>
+  </div>
+  <div class="course-box">
+    <h3>O Level (NIELIT)</h3>
+    <p>Govt. recognized certification program in IT covering Programming, DBMS, and Networking.</p>
+  </div>
+  <div class="course-box">
+    <h3>PGDCA (Post Graduate Diploma in Computer Applications)</h3>
+    <p>One-year diploma program for advanced IT, software development, and database management.</p>
+  </div>
+  <div class="course-box">
+    <h3>MCA (Master of Computer Applications)</h3>
+    <p>Postgraduate program in computer science focusing on software development, AI, and cloud.</p>
+  </div>
+  <div class="course-box">
+    <h3>Academic Support</h3>
+    <p>Coaching in Mathematics, Science, and Computer subjects (Class 6–12).</p>
+  </div>
+</section>
+
+<!-- FRANCHISE -->
+<section id="franchise">
+  <h2>Franchise Opportunities</h2>
+  <p>Join hands with Mainpuri Education Group and start your own institute. We provide full support including branding, training, and syllabus material.</p>
+  <ul>
+    <li>Low Investment, High Return Model</li>
+    <li>Marketing & Training Support</li>
+    <li>Govt. Approved Courses</li>
+  </ul>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Gallery</h2>
+  <p>Some glimpses of our institute activities:</p>
+  <img src="gallery1.png" alt="Gallery 1">
+  <img src="gallery2.jpg" alt="Gallery 2">
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p><b>Mainpuri Education Group</b><br>
+     Email: info@Mainpurieducationgroup.com<br>
+     Phone: +91-8630881509 </p>
+  <form action="https://formspree.io/f/mgvnyeed"
+  method="POST">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-col">
+    <h3>Courses</h3>
+    <a href="#courses">O Level</a>
+    <a href="#courses">CCC</a>
+    <a href="#courses">PGDCA</a>
+    <a href="#courses">MCA</a>
+  </div>
+  <div class="footer-col">
+    <h3>Contact Us</h3>
+    <p>Mainpuri Education Group</p>
+    <p>Email: sachinyadavabc354@gmail.com</p>
+    <p>Phone: +91-8630881509</p>
+  </div>
+  <div class="footer-col">
+    <h3>Follow Us</h3>
+    <a href="#">Facebook</a>
+    <a href="https://www.instagram.com/llbphy_sachin_">Instagram</a>
+    <a href="https://youtube.com/@sachinllb7907">YouTube</a>
+  </div>
+  <div class="copyright">
+    <p>&copy; 2025 Mainpuri Education Group. All Rights Reserved. | Website Demo by Sachin</p>
+  </div>
+</footer>
+</body>
+</html>
+</html>
+  </div>
+</footer>
+</body>
+</html>
+</html>f="#">Facebook</a>
+    <a href="https://www.instagram.com/llbphy_sachin_">Instagram</a>
+    <a href="https://youtube.com/@sachinllb7907">YouTube</a>
+  </div>
+  <div class="copyright">
+    <p>&copy; 2025 Mainpuri Education Group. All Rights Reserved. | Website Demo by Sachin</p>
+  </div>
+</footer>
+</body>
+</html>
+</html>
